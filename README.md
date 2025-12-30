@@ -6,27 +6,26 @@ REST API для управления фильмами, жанрами и рей�
 
 1. Клонируйте репозиторий:
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/yurokbrat/movie_api.git
    cd movie-api
    ```
 
-2. Установите зависимости с помощью Poetry:
+2. Настройте переменные окружения. Скопируйте `.env.example` в `.env` и заполните необходимые значения.
+
+3. Запустите контейнеры:
    ```bash
-   poetry install
+   docker-compose up -d
    ```
 
-3. Настройте переменные окружения. Скопируйте `.env.example` в `.env` и заполните необходимые значения.
-
-4. Запустите миграции базы данных:
+4. Выполните миграции базы данных:
    ```bash
-   alembic upgrade head
+   docker-compose exec -t api alembic upgrade head
    ```
 
-## Запуск
+5. Новую миграцию можно создать при помощи команды:
 
-Запустите приложение:
-```bash
-poetry run python src/main.py
-```
+   ```bash
+    docker-compose exec -t api alembic revision --autogenerate -m "comment"
+   ```
 
 API будет доступно по адресу: http://localhost:8000
